@@ -23,13 +23,13 @@ https://postmillennium-mtb.github.io/1977/. See README.md for features, sources 
 ## When you change something
 - A show's encore, flag or release also appears in README.md's lists. Update both.
 - "60 shows", "26 states" and "remaining 21" are typed by hand in the HTML.
-- `THEME` (JS) copies the default colors from the CSS `:root` block. Keep them matched.
-- A new color scheme needs a CSS block and a button in the header.
+- Songs are counted by show (`songCounts`), not by raw plays (`songPlayTotals`). Say "shows" in
+  labels, and show the raw total only where reprises make it differ.
+- A new color scheme needs a CSS block and a button in the header. Its `--chart-1` to `--chart-5`
+  must be checked for colorblind separation and contrast, not just copied from the accents.
 - Before committing, open the page at phone and desktop width, click all five tabs, and check
   for console errors.
 
 ## Known open items
 - Segue arrows are incomplete, and need show-by-show sourcing.
-- Song counts include same-night reprises.
-- Charts keep the Godchaux colors in every scheme.
 - Encores for Apr 22, Oct 1 and Oct 11 are listed as undocumented, not confirmed absent.

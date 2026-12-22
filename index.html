@@ -72,6 +72,11 @@
 
   --glow-1: rgba(230,173,68,0.13);
   --glow-2: rgba(211,91,77,0.13);
+  /* Chart series colors: this scheme's accents, nudged until all five can
+     be told apart (including by red-green colorblind readers) and stand
+     out from the panel. Don't swap in --rose/--teal/--plum directly; in
+     several schemes two of those look alike on a map or pie. */
+  --chart-1: #E7AD43; --chart-2: #E87162; --chart-3: #45A88D; --chart-4: #AD85C8; --chart-5: #21A4F9;
 }
 
 /* Alternate color schemes — swapped in by the "Color scheme" buttons in
@@ -106,6 +111,7 @@
   --shadow-deep:  0 12px 28px rgba(22,12,5,0.38);
   --glow-1: rgba(214,160,58,0.17);
   --glow-2: rgba(134,154,72,0.15);
+  --chart-1: #BDAF0D; --chart-2: #D76E15; --chart-3: #609961; --chart-4: #BB75A2; --chart-5: #599CD6;
 }
 /* Welnick — early-90s neon: near-black background, hot-pink and
    electric-violet accents, neon cyan/green standing in for teal/plum. */
@@ -129,6 +135,7 @@
   --shadow-deep:  0 12px 28px rgba(20,7,24,0.42);
   --glow-1: rgba(255,77,168,0.22);
   --glow-2: rgba(199,99,255,0.20);
+  --chart-1: #FF4EA8; --chart-2: #C05DFF; --chart-3: #42E4FE; --chart-4: #68FF4B; --chart-5: #5A9CD0;
 }
 /* Pigpen — smoky blues-roadhouse palette for the band's original
    frontman: teal-charcoal background, whiskey-amber and neon-sign-red
@@ -154,6 +161,7 @@
   --shadow-deep:  0 12px 28px rgba(10,16,15,0.4);
   --glow-1: rgba(217,165,72,0.16);
   --glow-2: rgba(194,75,66,0.14);
+  --chart-1: #E0C954; --chart-2: #FE884F; --chart-3: #56BD80; --chart-4: #D793C4; --chart-5: #55AEFC;
 }
 /* Hornsby — warm piano-lounge palette for the early-90s touring
    keyboardist: deep burgundy-plum background, brass-gold and dusty-
@@ -178,6 +186,7 @@
   --shadow-deep:  0 12px 28px rgba(18,10,17,0.4);
   --glow-1: rgba(217,162,74,0.16);
   --glow-2: rgba(193,93,110,0.14);
+  --chart-1: #D6A34A; --chart-2: #E8665F; --chart-3: #3EA38A; --chart-4: #A880C4; --chart-5: #209FF5;
 }
 
 /* ---------------------------------------------------------------------
@@ -758,6 +767,7 @@ a{ color: var(--gold-bright); }
 .stats-table td{ padding: 9px 16px; font-size: 13.5px; }
 .stats-table td:first-child{ font-family: var(--font-mono); color: var(--ink-soft); width: 34px; }
 .stats-table td:last-child{ text-align: right; font-family: var(--font-mono); color: var(--rose); font-weight: 600; }
+.stats-table__reprise{ font-size: 11.5px; color: var(--ink-soft); }
 .stats-table__bar{
   height: 4px;
   background: var(--teal);
@@ -1056,7 +1066,7 @@ a{ color: var(--gold-bright); }
     </div>
     <div class="stats-table-wrap">
       <div class="stats-table-head">
-        <h3>Every song played, ranked</h3>
+        <h3>Every song, by number of shows</h3>
         <button class="sort-btn" id="statsSortBtn" data-sort="count">A&ndash;Z</button>
       </div>
       <table class="stats-table"><tbody id="statsTableBody"></tbody></table>
@@ -1065,7 +1075,7 @@ a{ color: var(--gold-bright); }
       <div class="stats-table-head">
         <h3>Rarest setlists</h3>
       </div>
-      <div class="rarest-setlists__caption">Ranked by how many songs in the show were played 3 times or fewer across all of 1977.</div>
+      <div class="rarest-setlists__caption">Ranked by how many songs in the show were played at 3 shows or fewer in all of 1977.</div>
       <table class="stats-table rarest-setlists"><tbody id="rarestSetlistsBody"></tbody></table>
     </div>
   </section>
@@ -1079,7 +1089,7 @@ a{ color: var(--gold-bright); }
     </div>
     <div class="chart-card">
       <h3>Most-played songs</h3>
-      <div class="chart-card__caption">Top 15 songs across all 60 shows, by number of performances.</div>
+      <div class="chart-card__caption">Top 15 songs by number of shows played at, out of 60. A song reprised the same night counts once.</div>
       <div id="chartBar"></div>
     </div>
     <div class="chart-card">
@@ -1094,7 +1104,7 @@ a{ color: var(--gold-bright); }
     </div>
     <div class="chart-card">
       <h3>Set 1, Set 2, or encore?</h3>
-      <div class="chart-card__caption">Every song performance in 1977, grouped by where in the show it fell.</div>
+      <div class="chart-card__caption">Every song performance in 1977 (same-night reprises included), grouped by where in the show it fell.</div>
       <div id="chartPieSlot"></div>
     </div>
     <div class="chart-card">
@@ -1690,17 +1700,13 @@ function projectShow(show){
   return coords ? projectLngLat(coords) : null;
 }
 
-/* Hex twins of the CSS custom properties in [1] THEME BOOTSTRAP, kept in
-   sync by hand. Used by the SVG chart builders below, which write plain
-   attribute strings rather than CSS var() references — this sidesteps
-   any inconsistency in how var() resolves inside SVG presentation
-   attributes across older renderers. If you change a color in the CSS
-   :root block, mirror the change here too. */
+/* Colors for the SVG chart builders below. These are references to the CSS
+   custom properties in [1] THEME BOOTSTRAP, not fixed colors, so every
+   chart repaints by itself when the color scheme changes. The series
+   colors are --chart-1 to --chart-5; each scheme defines its own set. */
 const THEME = {
-  gold: "#E6AD44", goldBright: "#F5C563", rose: "#D35B4D",
-  teal: "#5AA69C", plum: "#9C7AB8", ink: "#211C30",
-  paper: "#F1E6C9", textMuted: "#BFB4D9", bgPanel: "#423868",
-  bgPanelHi: "#544A82"
+  series: ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"],
+  textMuted: "var(--text-muted)", bgPanel: "var(--bg-panel)", bgPanelHi: "var(--bg-panel-hi)"
 };
 
 /* =====================================================================
@@ -1728,12 +1734,34 @@ function allPerformances(shows){
   return out;
 }
 
+// How many SHOWS each song was played at. A song the band left and came
+// back to the same night (Playing in the Band > ... > Playing in the
+// Band) counts once — otherwise it would outrank songs played on far
+// more nights. For the raw total, see songPlayTotals().
 function songCounts(shows){
   const counts = new Map();
-  allPerformances(shows).forEach(p=>{
-    counts.set(p.song, (counts.get(p.song) || 0) + 1);
+  shows.forEach(show=>{
+    const songs = new Set([...show.set1, ...show.set2, ...show.encore].map(songText));
+    songs.forEach(song => counts.set(song, (counts.get(song) || 0) + 1));
   });
   return counts;
+}
+
+// How many times each song appears in the setlists, same-night reprises
+// included. Only shown alongside the show count, where the two differ.
+function songPlayTotals(shows){
+  const totals = new Map();
+  allPerformances(shows).forEach(p=>{
+    totals.set(p.song, (totals.get(p.song) || 0) + 1);
+  });
+  return totals;
+}
+const SONG_PLAY_TOTALS = songPlayTotals(SHOWS);
+
+// "32 times counting same-night reprises", or "" if there were none.
+function repriseNote(song, showCount){
+  const total = SONG_PLAY_TOTALS.get(song) || 0;
+  return total > showCount ? `${total} times counting same-night reprises` : "";
 }
 
 function totalSongsInShow(show){
@@ -2071,7 +2099,7 @@ function renderSearchTab(){
    ===================================================================== */
 let statsSortMode = "count"; // "count" | "alpha"
 let statsFilterQuery = "";
-let statsByCount = []; // cached [song, count] entries, most-played first — populated once below
+let statsByCount = []; // cached [song, number of shows] entries, most-played first — populated once below
 
 function renderStatsTab(){
   const counts = songCounts(SHOWS);
@@ -2088,9 +2116,9 @@ function renderStatsTab(){
 
   const tiles = [
     { value: SHOWS.length,   label: "Shows in 1977",        sub: "Feb 26 &ndash; Dec 31" },
-    { value: mostPlayed[1],  label: "Most-played song",     sub: escapeHtml(mostPlayed[0]) },
+    { value: mostPlayed[1],  label: "Most-played song",     sub: `${escapeHtml(mostPlayed[0])} &middot; number of shows` },
     { value: totalUnique,    label: "Unique songs played",  sub: "across the whole tour" },
-    { value: avgLen,         label: "Avg. songs / show",    sub: "set 1 + set 2 + encore" },
+    { value: avgLen,         label: "Avg. songs / show",    sub: "set 1 + set 2 + encore, reprises included" },
     { value: longest.total,  label: "Longest setlist",      sub: `${longest.show.dateDisplay} &middot; ${escapeHtml(longest.show.city)}` },
     { value: shortest.total, label: "Shortest setlist",     sub: `${shortest.show.dateDisplay} &middot; ${escapeHtml(shortest.show.city)}` },
     { value: `${confirmedRecordings}/${SHOWS.length}`, label: "Confirmed recordings", sub: "shows with a direct archive.org link, not just a date search" }
@@ -2106,7 +2134,7 @@ function renderStatsTab(){
   renderRarestSetlists();
 }
 
-// A song played this many times or fewer, across all of 1977, counts
+// A song played at this many shows or fewer, across all of 1977, counts
 // as "rare" for the ranking below.
 const RARE_THRESHOLD = 3;
 
@@ -2164,7 +2192,7 @@ function renderStatsTable(){
     ? rows.map(([song, count], i)=> `
       <tr>
         <td>${i + 1}</td>
-        <td>${highlightSong(song, statsFilterQuery)}<div class="stats-table__bar" style="width:${Math.max(4, count / maxCount * 100)}%"></div></td>
+        <td>${highlightSong(song, statsFilterQuery)}${repriseNote(song, count) ? `<div class="stats-table__reprise">${repriseNote(song, count)}</div>` : ""}<div class="stats-table__bar" style="width:${Math.max(4, count / maxCount * 100)}%"></div></td>
         <td>${count}</td>
       </tr>`).join("")
     : `<tr><td colspan="3" class="stats-empty">No songs match &ldquo;${escapeHtml(statsFilterQuery)}&rdquo;.</td></tr>`;
@@ -2208,12 +2236,11 @@ function buildTourMapPopup(index, [x, y], venue, place){
 // "The 1977 tour route" — the US outline from the geographic data block
 // above, a dot per unique city, and a line between each consecutive
 // pair of shows (in chronological SHOWS order) colored by whichever
-// tour leg the earlier show of the pair belongs to. A dedicated 5-hue
-// palette rather than renderStatePie()'s (which repeats the gold hue
-// for its 5th slot) — on a route map, crossing lines need to read as
-// different colors at a glance, not just different pie wedges.
+// tour leg the earlier show of the pair belongs to. Crossing
+// lines need to read as different colors at a glance, which is what the
+// --chart-1..5 set is tuned for.
 function renderTourMapChart(){
-  const legColors = [THEME.gold, THEME.rose, THEME.teal, THEME.plum, "#5B9BD5"];
+  const legColors = THEME.series;
 
   let segments = "";
   for (let i = 0; i < SHOWS.length - 1; i++){
@@ -2256,10 +2283,10 @@ function renderTourMapChart(){
   const first = SHOWS[0], last = SHOWS[SHOWS.length - 1];
   const firstP = projectShow(first), lastP = projectShow(last);
   if (firstP){
-    markers += `<circle cx="${firstP[0].toFixed(1)}" cy="${firstP[1].toFixed(1)}" r="4.5" fill="none" stroke="${THEME.goldBright}" stroke-width="1.6"><title>Tour opener: ${escapeHtml(first.dateDisplay)} — ${escapeHtml(first.venue)}</title></circle>`;
+    markers += `<circle cx="${firstP[0].toFixed(1)}" cy="${firstP[1].toFixed(1)}" r="4.5" fill="none" stroke="${THEME.series[0]}" stroke-width="1.6"><title>Tour opener: ${escapeHtml(first.dateDisplay)} — ${escapeHtml(first.venue)}</title></circle>`;
   }
   if (lastP){
-    markers += `<circle cx="${lastP[0].toFixed(1)}" cy="${lastP[1].toFixed(1)}" r="4.5" fill="none" stroke="${THEME.rose}" stroke-width="1.6"><title>Tour closer: ${escapeHtml(last.dateDisplay)} — ${escapeHtml(last.venue)}</title></circle>`;
+    markers += `<circle cx="${lastP[0].toFixed(1)}" cy="${lastP[1].toFixed(1)}" r="4.5" fill="none" stroke="${THEME.series[1]}" stroke-width="1.6"><title>Tour closer: ${escapeHtml(last.dateDisplay)} — ${escapeHtml(last.venue)}</title></circle>`;
   }
 
   const outlinePoints = US_OUTLINE.map(projectLngLat)
@@ -2322,10 +2349,10 @@ function renderBarChart(){
     const labelY = yTop + rowH / 2 + 3.5;
     bars += `
       <text x="${leftPad - 8}" y="${labelY}" text-anchor="end" font-size="8.5">${escapeHtml(truncate(song, 20))}</text>
-      <rect x="${leftPad}" y="${barY}" width="${barW.toFixed(1)}" height="${barH}" rx="2.5" fill="${THEME.gold}">
-        <title>${escapeHtml(song)}: ${count} performances</title>
+      <rect x="${leftPad}" y="${barY}" width="${barW.toFixed(1)}" height="${barH}" rx="2.5" fill="${THEME.series[0]}">
+        <title>${escapeHtml(song)}: ${count} shows${repriseNote(song, count) ? ` (${repriseNote(song, count)})` : ""}</title>
       </rect>
-      <text x="${(leftPad + barW + 6).toFixed(1)}" y="${labelY}" font-size="9" fill="${THEME.goldBright}" font-weight="600">${count}</text>`;
+      <text x="${(leftPad + barW + 6).toFixed(1)}" y="${labelY}" font-size="9" font-weight="600">${count}</text>`;
   });
 
   document.getElementById("chartBar").innerHTML =
@@ -2349,10 +2376,10 @@ function renderStateBarChart(){
     const labelY = yTop + rowH / 2 + 3.2;
     bars += `
       <text x="${leftPad - 8}" y="${labelY}" text-anchor="end" font-size="8.5">${escapeHtml(state)}</text>
-      <rect x="${leftPad}" y="${barY}" width="${barW.toFixed(1)}" height="${barH}" rx="2.5" fill="${THEME.rose}">
+      <rect x="${leftPad}" y="${barY}" width="${barW.toFixed(1)}" height="${barH}" rx="2.5" fill="${THEME.series[1]}">
         <title>${escapeHtml(state)}: ${count} show${count === 1 ? "" : "s"}</title>
       </rect>
-      <text x="${(leftPad + barW + 6).toFixed(1)}" y="${labelY}" font-size="8.5" fill="${THEME.gold}" font-weight="600">${count}</text>`;
+      <text x="${(leftPad + barW + 6).toFixed(1)}" y="${labelY}" font-size="8.5" font-weight="600">${count}</text>`;
   });
 
   document.getElementById("chartBarState").innerHTML =
@@ -2366,7 +2393,7 @@ function renderStatePie(){
   const rest = byState.slice(topN);
   const restTotal = rest.reduce((sum, [, count]) => sum + count, 0);
 
-  const colors = [THEME.gold, THEME.rose, THEME.teal, THEME.plum, THEME.goldBright];
+  const colors = THEME.series;
   const data = top.map(([state, count], i) => ({ label: state, value: count, color: colors[i] }));
   if (restTotal > 0){
     data.push({ label: `Other (${rest.length} states)`, value: restTotal, color: THEME.textMuted });
@@ -2411,9 +2438,9 @@ function renderSlotPie(){
   const set2 = perfs.filter(p => p.setName === "set2").length;
   const enc  = perfs.filter(p => p.setName === "encore").length;
   renderPieChart("chartPieSlot", [
-    { label: "Set One", value: set1, color: THEME.gold },
-    { label: "Set Two",  value: set2, color: THEME.rose },
-    { label: "Encore",   value: enc,  color: THEME.teal }
+    { label: "Set One", value: set1, color: THEME.series[0] },
+    { label: "Set Two",  value: set2, color: THEME.series[1] },
+    { label: "Encore",   value: enc,  color: THEME.series[2] }
   ], "Pie chart of song performances by set");
 }
 
@@ -2424,8 +2451,8 @@ function renderRegionPie(){
     counts[region] = (counts[region] || 0) + 1;
   });
   const colors = {
-    Northeast: THEME.gold, West: THEME.rose, South: THEME.teal,
-    Midwest: THEME.plum, Canada: THEME.goldBright, Other: THEME.textMuted
+    Northeast: THEME.series[0], West: THEME.series[1], South: THEME.series[2],
+    Midwest: THEME.series[3], Canada: THEME.series[4], Other: THEME.textMuted
   };
   const data = Object.entries(counts)
     .sort((a,b)=> b[1] - a[1])
@@ -2496,7 +2523,7 @@ function renderShowScatterChart(containerId, valueFn, color, ariaLabel, tooltipS
 }
 
 function renderScatterChart(){
-  renderShowScatterChart("chartScatter", totalSongsInShow, THEME.gold,
+  renderShowScatterChart("chartScatter", totalSongsInShow, THEME.series[0],
     "Scatter plot of songs performed per show across 1977", "songs");
 }
 
@@ -2505,9 +2532,9 @@ function renderScatterChart(){
 // #setBreakdownToggle. setBreakdownMode is the single source of truth
 // for which one is currently showing.
 const SET_BREAKDOWN_MODES = {
-  set1:   { label: "Set One", color: THEME.gold },
-  set2:   { label: "Set Two", color: THEME.rose },
-  encore: { label: "Encore",  color: THEME.teal }
+  set1:   { label: "Set One", color: THEME.series[0] },
+  set2:   { label: "Set Two", color: THEME.series[1] },
+  encore: { label: "Encore",  color: THEME.series[2] }
 };
 let setBreakdownMode = "set1";
 
@@ -2692,16 +2719,15 @@ function generateCountQuestion(){
   } else {
     [song, correct] = entries[Math.floor(Math.random() * entries.length)];
     const first = firstPerformanceOf(song);
-    explanation = first
-      ? `${escapeHtml(song)} was played ${correct} time${correct === 1 ? "" : "s"} in 1977, first at <a href="#${first.id}">${first.dateDisplay}</a> (${escapeHtml(first.venue)}).`
-      : `${escapeHtml(song)} was played ${correct} time${correct === 1 ? "" : "s"} in 1977.`;
+    const reprise = repriseNote(song, correct);
+    explanation = `${escapeHtml(song)} was played at ${correct} show${correct === 1 ? "" : "s"} in 1977${reprise ? ` (${reprise})` : ""}, first on <a href="#${first.id}">${first.dateDisplay}</a> (${escapeHtml(first.venue)}).`;
   }
 
   const options = shuffle([correct, ...distractorCountsFor(correct, allCounts)]);
   return {
     type: "count",
-    typeLabel: "Song count",
-    prompt: `How many times was &ldquo;${escapeHtml(song)}&rdquo; played in 1977?`,
+    typeLabel: "Show count",
+    prompt: `At how many 1977 shows was &ldquo;${escapeHtml(song)}&rdquo; played?`,
     options: options.map(String),
     correctIndex: options.indexOf(correct),
     explanation
@@ -2722,10 +2748,10 @@ function generateCompareQuestion(){
   return {
     type: "compare",
     typeLabel: "Head to head",
-    prompt: "Which song was played more in 1977?",
+    prompt: "Which song was played at more shows in 1977?",
     options: options.map(([song]) => song),
     correctIndex: options.findIndex(([song]) => song === winner[0]),
-    explanation: `${escapeHtml(a[0])} (${a[1]}) vs. ${escapeHtml(b[0])} (${b[1]}).`
+    explanation: `${escapeHtml(a[0])} (${a[1]} show${a[1] === 1 ? "" : "s"}) vs. ${escapeHtml(b[0])} (${b[1]} show${b[1] === 1 ? "" : "s"}).`
   };
 }
 
@@ -2941,7 +2967,7 @@ function init(){
   document.getElementById("searchInput").addEventListener("input", renderSearchTab);
   document.getElementById("statsSortBtn").addEventListener("click", ()=>{
     statsSortMode = statsSortMode === "count" ? "alpha" : "count";
-    document.getElementById("statsSortBtn").textContent = statsSortMode === "count" ? "A\u2013Z" : "Most played";
+    document.getElementById("statsSortBtn").textContent = statsSortMode === "count" ? "A\u2013Z" : "Most shows";
     renderStatsTable();
   });
   document.getElementById("statsSearchInput").addEventListener("input", (e)=>{

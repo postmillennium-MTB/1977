@@ -27,6 +27,9 @@ https://postmillennium-mtb.github.io/1977/. See README.md for features, sources 
   labels, and show the raw total only where reprises make it differ.
 - A new color scheme needs a CSS block and a button in the header. Its `--chart-1` to `--chart-5`
   must be checked for colorblind separation and contrast, not just copied from the accents.
+- For colored words use `--rose-ink`/`--teal-ink` (on paper) or `--rose-light` (on the dark
+  background), never plain `--rose`/`--teal`. Text needs 4.5:1 contrast in all five schemes.
+- Buttons are at least 40px tall, and right/wrong or status never relies on color alone.
 - Before committing, open the page at phone and desktop width, click all five tabs, and check
   for console errors.
 

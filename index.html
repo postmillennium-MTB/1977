@@ -77,6 +77,10 @@
      out from the panel. Don't swap in --rose/--teal/--plum directly; in
      several schemes two of those look alike on a map or pie. */
   --chart-1: #E7AD43; --chart-2: #E87162; --chart-3: #45A88D; --chart-4: #AD85C8; --chart-5: #21A4F9;
+  /* Text versions of --rose/--teal: darkened to read on --paper, or
+     lightened to read on --bg-deep (all at least 4.5:1). Use these for
+     words; plain --rose/--teal are only for borders and fills. */
+  --rose-ink: #944036; --teal-ink: #35625C; --rose-light: #DC7C71;
 }
 
 /* Alternate color schemes — swapped in by the "Color scheme" buttons in
@@ -112,6 +116,7 @@
   --glow-1: rgba(214,160,58,0.17);
   --glow-2: rgba(134,154,72,0.15);
   --chart-1: #BDAF0D; --chart-2: #D76E15; --chart-3: #609961; --chart-4: #BB75A2; --chart-5: #599CD6;
+  --rose-ink: #89451D; --teal-ink: #505C2B; --rose-light: #D18152;
 }
 /* Welnick — early-90s neon: near-black background, hot-pink and
    electric-violet accents, neon cyan/green standing in for teal/plum. */
@@ -136,6 +141,7 @@
   --glow-1: rgba(255,77,168,0.22);
   --glow-2: rgba(199,99,255,0.20);
   --chart-1: #FF4EA8; --chart-2: #C05DFF; --chart-3: #42E4FE; --chart-4: #68FF4B; --chart-5: #5A9CD0;
+  --rose-ink: #8542AB; --teal-ink: #1D6975; --rose-light: #C763FF;
 }
 /* Pigpen — smoky blues-roadhouse palette for the band's original
    frontman: teal-charcoal background, whiskey-amber and neon-sign-red
@@ -162,6 +168,7 @@
   --glow-1: rgba(217,165,72,0.16);
   --glow-2: rgba(194,75,66,0.14);
   --chart-1: #E0C954; --chart-2: #FE884F; --chart-3: #56BD80; --chart-4: #D793C4; --chart-5: #55AEFC;
+  --rose-ink: #993B34; --teal-ink: #2F625A; --rose-light: #D6857E;
 }
 /* Hornsby — warm piano-lounge palette for the early-90s touring
    keyboardist: deep burgundy-plum background, brass-gold and dusty-
@@ -187,6 +194,7 @@
   --glow-1: rgba(217,162,74,0.16);
   --glow-2: rgba(193,93,110,0.14);
   --chart-1: #D6A34A; --chart-2: #E8665F; --chart-3: #3EA38A; --chart-4: #A880C4; --chart-5: #209FF5;
+  --rose-ink: #8D4450; --teal-ink: #376262; --rose-light: #CD7D8B;
 }
 
 /* ---------------------------------------------------------------------
@@ -246,6 +254,7 @@ a{ color: var(--gold-bright); }
   text-align: left;
 }
 .home-btn{
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -270,6 +279,7 @@ a{ color: var(--gold-bright); }
   flex-wrap: wrap;
 }
 .theme-btn{
+  min-height: 40px;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -332,7 +342,7 @@ a{ color: var(--gold-bright); }
   font-size: 11px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--rose);
+  color: var(--rose-light);
 }
 .site-header__title{
   display: flex;
@@ -464,6 +474,7 @@ a{ color: var(--gold-bright); }
 .on-this-day-banner__link{ color: var(--gold-bright); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 
 .random-show-btn{
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -493,7 +504,7 @@ a{ color: var(--gold-bright); }
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--rose);
+  color: var(--rose-light);
 }
 .leg-divider::after{
   content: '';
@@ -545,7 +556,7 @@ a{ color: var(--gold-bright); }
   vertical-align: middle;
   margin-left: 6px;
   width: 12px; height: 12px;
-  color: var(--rose);
+  color: var(--rose-light);
 }
 .show-card__rec-badge svg{ width: 100%; height: 100%; display: block; }
 .show-card__chevron{
@@ -583,6 +594,7 @@ a{ color: var(--gold-bright); }
   line-height: 1.45;
 }
 .show-card__archive-link{
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -591,7 +603,7 @@ a{ color: var(--gold-bright); }
   background: rgba(33,28,48,0.06);
   border: 1px solid var(--border-paper);
   border-radius: 999px;
-  color: var(--rose);
+  color: var(--rose-ink);
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: 11px;
@@ -611,7 +623,7 @@ a{ color: var(--gold-bright); }
   font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--rose);
+  color: var(--rose-ink);
   border-bottom: 1px solid var(--border-paper);
   padding-bottom: 5px;
   margin-bottom: 8px;
@@ -631,10 +643,9 @@ a{ color: var(--gold-bright); }
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--ink-soft);
-  opacity: .6;
 }
 .setlist-songs li.is-segue{ margin-bottom: 0; }
-.segue-arrow{ color: var(--rose); font-weight: 700; margin-left: 3px; }
+.segue-arrow{ color: var(--rose-ink); font-weight: 700; margin-left: 3px; }
 .song-hit{ background: rgba(194,75,63,0.18); border-radius: 3px; padding: 0 3px; }
 
 .no-encore{ font-size: 12.5px; color: var(--ink-soft); font-style: italic; }
@@ -651,6 +662,7 @@ a{ color: var(--gold-bright); }
   margin-bottom: 14px;
 }
 .search-toggle__opt{
+  min-height: 40px;
   flex: 1;
   padding: 9px 10px;
   border: none;
@@ -752,6 +764,7 @@ a{ color: var(--gold-bright); }
   color: var(--ink);
 }
 .sort-btn{
+  min-height: 40px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--ink-soft);
@@ -761,12 +774,12 @@ a{ color: var(--gold-bright); }
   padding: 5px 10px;
   cursor: pointer;
 }
-.sort-btn:hover{ border-color: var(--rose); color: var(--rose); }
+.sort-btn:hover{ border-color: var(--rose); color: var(--rose-ink); }
 .stats-table{ width: 100%; border-collapse: collapse; color: var(--ink); }
 .stats-table tbody tr{ border-top: 1px solid var(--border-paper); }
 .stats-table td{ padding: 9px 16px; font-size: 13.5px; }
 .stats-table td:first-child{ font-family: var(--font-mono); color: var(--ink-soft); width: 34px; }
-.stats-table td:last-child{ text-align: right; font-family: var(--font-mono); color: var(--rose); font-weight: 600; }
+.stats-table td:last-child{ text-align: right; font-family: var(--font-mono); color: var(--rose-ink); font-weight: 600; }
 .stats-table__reprise{ font-size: 11.5px; color: var(--ink-soft); }
 .stats-table__bar{
   height: 4px;
@@ -791,12 +804,12 @@ a{ color: var(--gold-bright); }
 .rarest-setlists td{ vertical-align: top; }
 .rarest-setlists td:first-child{ font-family: var(--font-mono); color: var(--ink-soft); width: auto; }
 .rarest-setlists td:last-child{ text-align: left; font-family: var(--font-body); color: var(--ink); font-weight: 400; font-size: 12.5px; }
-.rarest-setlists__link{ color: var(--rose); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.rarest-setlists__link{ display: inline-flex; align-items: center; min-height: 40px; color: var(--rose-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .rarest-setlists__venue{ font-family: var(--font-body); font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
 .rarest-setlists__count{
   text-align: center !important;
   font-family: var(--font-mono);
-  color: var(--rose);
+  color: var(--rose-ink);
   font-weight: 700;
 }
 
@@ -874,7 +887,7 @@ a{ color: var(--gold-bright); }
   font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--rose);
+  color: var(--rose-ink);
   margin-bottom: 8px;
 }
 .quiz-question{
@@ -915,10 +928,10 @@ a{ color: var(--gold-bright); }
 }
 .quiz-option:disabled{ cursor: default; }
 .quiz-option.is-correct{ background: rgba(76,144,136,0.18); border-color: var(--teal); }
-.quiz-option.is-correct .quiz-option__letter{ color: var(--teal); }
+.quiz-option.is-correct .quiz-option__letter{ font-size: 17px; color: var(--teal-ink); }
 .quiz-option.is-incorrect{ background: rgba(194,75,63,0.14); border-color: var(--rose); }
-.quiz-option.is-incorrect .quiz-option__letter{ color: var(--rose); }
-.quiz-option.is-muted{ opacity: .5; }
+.quiz-option.is-incorrect .quiz-option__letter{ font-size: 17px; color: var(--rose-ink); }
+.quiz-option.is-muted{ opacity: .7; }
 
 .quiz-explanation{
   margin-top: 16px;
@@ -930,10 +943,11 @@ a{ color: var(--gold-bright); }
   line-height: 1.5;
   color: var(--ink-soft);
 }
-.quiz-explanation a{ color: var(--rose); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.quiz-explanation a{ color: var(--rose-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .quiz-explanation a:hover{ color: var(--ink); }
 
 .quiz-next-btn{
+  min-height: 44px;
   display: block;
   margin: 18px auto 0;
   padding: 10px 22px;
@@ -958,9 +972,7 @@ a{ color: var(--gold-bright); }
   padding: 30px 16px 10px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--ink-soft);
   color: var(--text-muted);
-  opacity: .6;
 }
 
 /* ---------------------------------------------------------------------
@@ -1010,7 +1022,8 @@ a{ color: var(--gold-bright); }
         Hornsby
       </button>
     </div>
-    <a class="home-btn" href="https://www.postmillenniumrenaissance.com">
+    <!-- target="_top": without it, an iframed copy would open the whole site inside its own frame. -->
+    <a class="home-btn" href="https://www.postmillenniumrenaissance.com" target="_top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9"/></svg>
       Post Millennium Renaissance
     </a>
@@ -1028,10 +1041,10 @@ a{ color: var(--gold-bright); }
 
   <nav class="tab-nav" role="tablist" aria-label="Setlist Atlas sections">
     <button class="tab-btn" role="tab" id="tab-btn-shows" aria-controls="tab-shows" aria-selected="true" data-tab="shows">Shows</button>
-    <button class="tab-btn" role="tab" id="tab-btn-search" aria-controls="tab-search" aria-selected="false" data-tab="search">Search</button>
-    <button class="tab-btn" role="tab" id="tab-btn-stats" aria-controls="tab-stats" aria-selected="false" data-tab="stats">Stats</button>
-    <button class="tab-btn" role="tab" id="tab-btn-graphics" aria-controls="tab-graphics" aria-selected="false" data-tab="graphics">Graphics</button>
-    <button class="tab-btn" role="tab" id="tab-btn-quiz" aria-controls="tab-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    <button class="tab-btn" role="tab" id="tab-btn-search" aria-controls="tab-search" aria-selected="false" tabindex="-1" data-tab="search">Search</button>
+    <button class="tab-btn" role="tab" id="tab-btn-stats" aria-controls="tab-stats" aria-selected="false" tabindex="-1" data-tab="stats">Stats</button>
+    <button class="tab-btn" role="tab" id="tab-btn-graphics" aria-controls="tab-graphics" aria-selected="false" tabindex="-1" data-tab="graphics">Graphics</button>
+    <button class="tab-btn" role="tab" id="tab-btn-quiz" aria-controls="tab-quiz" aria-selected="false" tabindex="-1" data-tab="quiz">Quiz</button>
   </nav>
 
   <!-- ============================ SHOWS TAB ============================ -->
@@ -1052,7 +1065,7 @@ a{ color: var(--gold-bright); }
       <button class="search-toggle__opt" id="modeSongBtn" aria-pressed="false">Songs</button>
     </div>
     <div class="search-input-wrap">
-      <input type="text" class="search-input" id="searchInput" placeholder="Search venues or cities&hellip;" autocomplete="off">
+      <input type="text" class="search-input" id="searchInput" aria-label="Search venues, cities or states" placeholder="Search venues or cities&hellip;" autocomplete="off">
     </div>
     <div class="search-hint" id="searchHint">Try &ldquo;Winterland&rdquo;, &ldquo;Chicago&rdquo;, or a state like &ldquo;NY&rdquo; or &ldquo;Colorado&rdquo;.</div>
     <div id="searchResults"></div>
@@ -1062,7 +1075,7 @@ a{ color: var(--gold-bright); }
   <section class="tab-panel" id="tab-stats" role="tabpanel" aria-labelledby="tab-btn-stats">
     <div class="stat-grid" id="statTiles"></div>
     <div class="search-input-wrap">
-      <input type="text" class="search-input" id="statsSearchInput" placeholder="Search songs&hellip;" autocomplete="off">
+      <input type="text" class="search-input" id="statsSearchInput" aria-label="Search songs" placeholder="Search songs&hellip;" autocomplete="off">
     </div>
     <div class="stats-table-wrap">
       <div class="stats-table-head">
@@ -2060,6 +2073,7 @@ function setSearchMode(mode){
   document.getElementById("modeVenueBtn").setAttribute("aria-pressed", String(mode === "venue"));
   document.getElementById("modeSongBtn").setAttribute("aria-pressed", String(mode === "song"));
   const input = document.getElementById("searchInput");
+  input.setAttribute("aria-label", mode === "venue" ? "Search venues, cities or states" : "Search songs");
   input.placeholder = mode === "venue" ? "Search venues or cities\u2026" : "Search for a song\u2026";
   document.getElementById("searchHint").textContent = mode === "venue"
     ? "Try \u201cWinterland\u201d, \u201cChicago\u201d, or a state like \u201cNY\u201d."
@@ -2854,7 +2868,7 @@ function renderQuizQuestion(){
           <span>${escapeHtml(opt)}</span>
         </button>`).join("")}
     </div>
-    <div class="quiz-explanation" id="quizExplanation" hidden></div>`;
+    <div class="quiz-explanation" id="quizExplanation" role="status" hidden></div>`;
 }
 
 function handleQuizAnswer(selectedIndex){
@@ -2868,14 +2882,18 @@ function handleQuizAnswer(selectedIndex){
   document.querySelectorAll("#quizCard .quiz-option").forEach(btn=>{
     const i = Number(btn.dataset.index);
     btn.disabled = true;
-    if (i === q.correctIndex) btn.classList.add("is-correct");
-    else if (i === selectedIndex) btn.classList.add("is-incorrect");
+    // Swap the letter for a mark, so right/wrong never relies on color.
+    const mark = btn.querySelector(".quiz-option__letter");
+    if (i === q.correctIndex){ btn.classList.add("is-correct"); mark.textContent = "\u2713"; }
+    else if (i === selectedIndex){ btn.classList.add("is-incorrect"); mark.textContent = "\u2717"; }
     else btn.classList.add("is-muted");
   });
 
   const explanationEl = document.getElementById("quizExplanation");
   explanationEl.hidden = false;
-  explanationEl.innerHTML = q.explanation;
+  explanationEl.innerHTML = selectedIndex === q.correctIndex
+    ? `<b>Correct.</b> ${q.explanation}`
+    : `<b>Not quite \u2014 it\u2019s ${escapeHtml(q.options[q.correctIndex])}.</b> ${q.explanation}`;
 }
 
 let quizRendered = false;
@@ -2936,7 +2954,9 @@ let statsRendered = false;
 
 function switchTab(tabName){
   document.querySelectorAll(".tab-btn").forEach(btn=>{
-    btn.setAttribute("aria-selected", String(btn.dataset.tab === tabName));
+    const isActive = btn.dataset.tab === tabName;
+    btn.setAttribute("aria-selected", String(isActive));
+    btn.tabIndex = isActive ? 0 : -1; // Tab key enters the row once; arrows move within it
   });
   document.querySelectorAll(".tab-panel").forEach(panel=>{
     panel.classList.toggle("is-active", panel.id === "tab-" + tabName);
@@ -2944,6 +2964,24 @@ function switchTab(tabName){
   if (tabName === "stats" && !statsRendered){ renderStatsTab(); statsRendered = true; }
   if (tabName === "graphics") renderGraphicsTab();
   if (tabName === "quiz") renderQuizTab();
+}
+
+// Standard keyboard behavior for a row of tabs: Left/Right move between
+// them (wrapping at the ends), Home/End jump to the first/last.
+function handleTabKeydown(e){
+  const tabs = [...document.querySelectorAll(".tab-btn")];
+  const current = tabs.indexOf(e.target.closest(".tab-btn"));
+  if (current === -1 || e.altKey || e.ctrlKey || e.metaKey) return;
+  const next = {
+    ArrowRight: (current + 1) % tabs.length,
+    ArrowLeft: (current - 1 + tabs.length) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1
+  }[e.key];
+  if (next === undefined) return;
+  e.preventDefault();
+  switchTab(tabs[next].dataset.tab);
+  tabs[next].focus();
 }
 
 /* =====================================================================
@@ -2962,6 +3000,7 @@ function init(){
   document.querySelectorAll(".tab-btn").forEach(btn=>{
     btn.addEventListener("click", ()=> switchTab(btn.dataset.tab));
   });
+  document.querySelector(".tab-nav").addEventListener("keydown", handleTabKeydown);
   document.getElementById("modeVenueBtn").addEventListener("click", ()=> setSearchMode("venue"));
   document.getElementById("modeSongBtn").addEventListener("click", ()=> setSearchMode("song"));
   document.getElementById("searchInput").addEventListener("input", renderSearchTab);

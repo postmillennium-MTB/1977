@@ -72,6 +72,15 @@
 
   --glow-1: rgba(230,173,68,0.13);
   --glow-2: rgba(211,91,77,0.13);
+  /* Chart series colors: this scheme's accents, nudged until all five can
+     be told apart (including by red-green colorblind readers) and stand
+     out from the panel. Don't swap in --rose/--teal/--plum directly; in
+     several schemes two of those look alike on a map or pie. */
+  --chart-1: #E7AD43; --chart-2: #E87162; --chart-3: #45A88D; --chart-4: #AD85C8; --chart-5: #21A4F9;
+  /* Text versions of --rose/--teal: darkened to read on --paper, or
+     lightened to read on --bg-deep (all at least 4.5:1). Use these for
+     words; plain --rose/--teal are only for borders and fills. */
+  --rose-ink: #944036; --teal-ink: #35625C; --rose-light: #DC7C71;
 }
 
 /* Alternate color schemes — swapped in by the "Color scheme" buttons in
@@ -106,6 +115,8 @@
   --shadow-deep:  0 12px 28px rgba(22,12,5,0.38);
   --glow-1: rgba(214,160,58,0.17);
   --glow-2: rgba(134,154,72,0.15);
+  --chart-1: #BDAF0D; --chart-2: #D76E15; --chart-3: #609961; --chart-4: #BB75A2; --chart-5: #599CD6;
+  --rose-ink: #89451D; --teal-ink: #505C2B; --rose-light: #D18152;
 }
 /* Welnick — early-90s neon: near-black background, hot-pink and
    electric-violet accents, neon cyan/green standing in for teal/plum. */
@@ -129,6 +140,8 @@
   --shadow-deep:  0 12px 28px rgba(20,7,24,0.42);
   --glow-1: rgba(255,77,168,0.22);
   --glow-2: rgba(199,99,255,0.20);
+  --chart-1: #FF4EA8; --chart-2: #C05DFF; --chart-3: #42E4FE; --chart-4: #68FF4B; --chart-5: #5A9CD0;
+  --rose-ink: #8542AB; --teal-ink: #1D6975; --rose-light: #C763FF;
 }
 /* Pigpen — smoky blues-roadhouse palette for the band's original
    frontman: teal-charcoal background, whiskey-amber and neon-sign-red
@@ -154,6 +167,8 @@
   --shadow-deep:  0 12px 28px rgba(10,16,15,0.4);
   --glow-1: rgba(217,165,72,0.16);
   --glow-2: rgba(194,75,66,0.14);
+  --chart-1: #E0C954; --chart-2: #FE884F; --chart-3: #56BD80; --chart-4: #D793C4; --chart-5: #55AEFC;
+  --rose-ink: #993B34; --teal-ink: #2F625A; --rose-light: #D6857E;
 }
 /* Hornsby — warm piano-lounge palette for the early-90s touring
    keyboardist: deep burgundy-plum background, brass-gold and dusty-
@@ -178,6 +193,8 @@
   --shadow-deep:  0 12px 28px rgba(18,10,17,0.4);
   --glow-1: rgba(217,162,74,0.16);
   --glow-2: rgba(193,93,110,0.14);
+  --chart-1: #D6A34A; --chart-2: #E8665F; --chart-3: #3EA38A; --chart-4: #A880C4; --chart-5: #209FF5;
+  --rose-ink: #8D4450; --teal-ink: #376262; --rose-light: #CD7D8B;
 }
 
 /* ---------------------------------------------------------------------
@@ -237,6 +254,7 @@ a{ color: var(--gold-bright); }
   text-align: left;
 }
 .home-btn{
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -261,6 +279,7 @@ a{ color: var(--gold-bright); }
   flex-wrap: wrap;
 }
 .theme-btn{
+  min-height: 40px;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -323,7 +342,7 @@ a{ color: var(--gold-bright); }
   font-size: 11px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--rose);
+  color: var(--rose-light);
 }
 .site-header__title{
   display: flex;
@@ -455,6 +474,7 @@ a{ color: var(--gold-bright); }
 .on-this-day-banner__link{ color: var(--gold-bright); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 
 .random-show-btn{
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -484,7 +504,7 @@ a{ color: var(--gold-bright); }
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--rose);
+  color: var(--rose-light);
 }
 .leg-divider::after{
   content: '';
@@ -536,7 +556,7 @@ a{ color: var(--gold-bright); }
   vertical-align: middle;
   margin-left: 6px;
   width: 12px; height: 12px;
-  color: var(--rose);
+  color: var(--rose-light);
 }
 .show-card__rec-badge svg{ width: 100%; height: 100%; display: block; }
 .show-card__chevron{
@@ -574,6 +594,7 @@ a{ color: var(--gold-bright); }
   line-height: 1.45;
 }
 .show-card__archive-link{
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -582,7 +603,7 @@ a{ color: var(--gold-bright); }
   background: rgba(33,28,48,0.06);
   border: 1px solid var(--border-paper);
   border-radius: 999px;
-  color: var(--rose);
+  color: var(--rose-ink);
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: 11px;
@@ -602,7 +623,7 @@ a{ color: var(--gold-bright); }
   font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--rose);
+  color: var(--rose-ink);
   border-bottom: 1px solid var(--border-paper);
   padding-bottom: 5px;
   margin-bottom: 8px;
@@ -622,10 +643,9 @@ a{ color: var(--gold-bright); }
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--ink-soft);
-  opacity: .6;
 }
 .setlist-songs li.is-segue{ margin-bottom: 0; }
-.segue-arrow{ color: var(--rose); font-weight: 700; margin-left: 3px; }
+.segue-arrow{ color: var(--rose-ink); font-weight: 700; margin-left: 3px; }
 .song-hit{ background: rgba(194,75,63,0.18); border-radius: 3px; padding: 0 3px; }
 
 .no-encore{ font-size: 12.5px; color: var(--ink-soft); font-style: italic; }
@@ -642,6 +662,7 @@ a{ color: var(--gold-bright); }
   margin-bottom: 14px;
 }
 .search-toggle__opt{
+  min-height: 40px;
   flex: 1;
   padding: 9px 10px;
   border: none;
@@ -743,6 +764,7 @@ a{ color: var(--gold-bright); }
   color: var(--ink);
 }
 .sort-btn{
+  min-height: 40px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--ink-soft);
@@ -752,12 +774,13 @@ a{ color: var(--gold-bright); }
   padding: 5px 10px;
   cursor: pointer;
 }
-.sort-btn:hover{ border-color: var(--rose); color: var(--rose); }
+.sort-btn:hover{ border-color: var(--rose); color: var(--rose-ink); }
 .stats-table{ width: 100%; border-collapse: collapse; color: var(--ink); }
 .stats-table tbody tr{ border-top: 1px solid var(--border-paper); }
 .stats-table td{ padding: 9px 16px; font-size: 13.5px; }
 .stats-table td:first-child{ font-family: var(--font-mono); color: var(--ink-soft); width: 34px; }
-.stats-table td:last-child{ text-align: right; font-family: var(--font-mono); color: var(--rose); font-weight: 600; }
+.stats-table td:last-child{ text-align: right; font-family: var(--font-mono); color: var(--rose-ink); font-weight: 600; }
+.stats-table__reprise{ font-size: 11.5px; color: var(--ink-soft); }
 .stats-table__bar{
   height: 4px;
   background: var(--teal);
@@ -781,12 +804,12 @@ a{ color: var(--gold-bright); }
 .rarest-setlists td{ vertical-align: top; }
 .rarest-setlists td:first-child{ font-family: var(--font-mono); color: var(--ink-soft); width: auto; }
 .rarest-setlists td:last-child{ text-align: left; font-family: var(--font-body); color: var(--ink); font-weight: 400; font-size: 12.5px; }
-.rarest-setlists__link{ color: var(--rose); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.rarest-setlists__link{ display: inline-flex; align-items: center; min-height: 40px; color: var(--rose-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .rarest-setlists__venue{ font-family: var(--font-body); font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
 .rarest-setlists__count{
   text-align: center !important;
   font-family: var(--font-mono);
-  color: var(--rose);
+  color: var(--rose-ink);
   font-weight: 700;
 }
 
@@ -864,7 +887,7 @@ a{ color: var(--gold-bright); }
   font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--rose);
+  color: var(--rose-ink);
   margin-bottom: 8px;
 }
 .quiz-question{
@@ -905,10 +928,10 @@ a{ color: var(--gold-bright); }
 }
 .quiz-option:disabled{ cursor: default; }
 .quiz-option.is-correct{ background: rgba(76,144,136,0.18); border-color: var(--teal); }
-.quiz-option.is-correct .quiz-option__letter{ color: var(--teal); }
+.quiz-option.is-correct .quiz-option__letter{ font-size: 17px; color: var(--teal-ink); }
 .quiz-option.is-incorrect{ background: rgba(194,75,63,0.14); border-color: var(--rose); }
-.quiz-option.is-incorrect .quiz-option__letter{ color: var(--rose); }
-.quiz-option.is-muted{ opacity: .5; }
+.quiz-option.is-incorrect .quiz-option__letter{ font-size: 17px; color: var(--rose-ink); }
+.quiz-option.is-muted{ opacity: .7; }
 
 .quiz-explanation{
   margin-top: 16px;
@@ -920,10 +943,11 @@ a{ color: var(--gold-bright); }
   line-height: 1.5;
   color: var(--ink-soft);
 }
-.quiz-explanation a{ color: var(--rose); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.quiz-explanation a{ color: var(--rose-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .quiz-explanation a:hover{ color: var(--ink); }
 
 .quiz-next-btn{
+  min-height: 44px;
   display: block;
   margin: 18px auto 0;
   padding: 10px 22px;
@@ -948,9 +972,7 @@ a{ color: var(--gold-bright); }
   padding: 30px 16px 10px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--ink-soft);
   color: var(--text-muted);
-  opacity: .6;
 }
 
 /* ---------------------------------------------------------------------
@@ -1000,6 +1022,7 @@ a{ color: var(--gold-bright); }
         Hornsby
       </button>
     </div>
+    <!-- target="_top": without it, an iframed copy would open the whole site inside its own frame. -->
     <a class="home-btn" href="https://www.postmillenniumrenaissance.com" target="_top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9"/></svg>
       Post Millennium Renaissance
@@ -1018,10 +1041,10 @@ a{ color: var(--gold-bright); }
 
   <nav class="tab-nav" role="tablist" aria-label="Setlist Atlas sections">
     <button class="tab-btn" role="tab" id="tab-btn-shows" aria-controls="tab-shows" aria-selected="true" data-tab="shows">Shows</button>
-    <button class="tab-btn" role="tab" id="tab-btn-search" aria-controls="tab-search" aria-selected="false" data-tab="search">Search</button>
-    <button class="tab-btn" role="tab" id="tab-btn-stats" aria-controls="tab-stats" aria-selected="false" data-tab="stats">Stats</button>
-    <button class="tab-btn" role="tab" id="tab-btn-graphics" aria-controls="tab-graphics" aria-selected="false" data-tab="graphics">Graphics</button>
-    <button class="tab-btn" role="tab" id="tab-btn-quiz" aria-controls="tab-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    <button class="tab-btn" role="tab" id="tab-btn-search" aria-controls="tab-search" aria-selected="false" tabindex="-1" data-tab="search">Search</button>
+    <button class="tab-btn" role="tab" id="tab-btn-stats" aria-controls="tab-stats" aria-selected="false" tabindex="-1" data-tab="stats">Stats</button>
+    <button class="tab-btn" role="tab" id="tab-btn-graphics" aria-controls="tab-graphics" aria-selected="false" tabindex="-1" data-tab="graphics">Graphics</button>
+    <button class="tab-btn" role="tab" id="tab-btn-quiz" aria-controls="tab-quiz" aria-selected="false" tabindex="-1" data-tab="quiz">Quiz</button>
   </nav>
 
   <!-- ============================ SHOWS TAB ============================ -->
@@ -1042,7 +1065,7 @@ a{ color: var(--gold-bright); }
       <button class="search-toggle__opt" id="modeSongBtn" aria-pressed="false">Songs</button>
     </div>
     <div class="search-input-wrap">
-      <input type="text" class="search-input" id="searchInput" placeholder="Search venues or cities&hellip;" autocomplete="off">
+      <input type="text" class="search-input" id="searchInput" aria-label="Search venues, cities or states" placeholder="Search venues or cities&hellip;" autocomplete="off">
     </div>
     <div class="search-hint" id="searchHint">Try &ldquo;Winterland&rdquo;, &ldquo;Chicago&rdquo;, or a state like &ldquo;NY&rdquo; or &ldquo;Colorado&rdquo;.</div>
     <div id="searchResults"></div>
@@ -1052,11 +1075,11 @@ a{ color: var(--gold-bright); }
   <section class="tab-panel" id="tab-stats" role="tabpanel" aria-labelledby="tab-btn-stats">
     <div class="stat-grid" id="statTiles"></div>
     <div class="search-input-wrap">
-      <input type="text" class="search-input" id="statsSearchInput" placeholder="Search songs&hellip;" autocomplete="off">
+      <input type="text" class="search-input" id="statsSearchInput" aria-label="Search songs" placeholder="Search songs&hellip;" autocomplete="off">
     </div>
     <div class="stats-table-wrap">
       <div class="stats-table-head">
-        <h3>Every song played, ranked</h3>
+        <h3>Every song, by number of shows</h3>
         <button class="sort-btn" id="statsSortBtn" data-sort="count">A&ndash;Z</button>
       </div>
       <table class="stats-table"><tbody id="statsTableBody"></tbody></table>
@@ -1065,7 +1088,7 @@ a{ color: var(--gold-bright); }
       <div class="stats-table-head">
         <h3>Rarest setlists</h3>
       </div>
-      <div class="rarest-setlists__caption">Ranked by how many songs in the show were played 3 times or fewer across all of 1977.</div>
+      <div class="rarest-setlists__caption">Ranked by how many songs in the show were played at 3 shows or fewer in all of 1977.</div>
       <table class="stats-table rarest-setlists"><tbody id="rarestSetlistsBody"></tbody></table>
     </div>
   </section>
@@ -1079,7 +1102,7 @@ a{ color: var(--gold-bright); }
     </div>
     <div class="chart-card">
       <h3>Most-played songs</h3>
-      <div class="chart-card__caption">Top 15 songs across all 60 shows, by number of performances.</div>
+      <div class="chart-card__caption">Top 15 songs by number of shows played at, out of 60. A song reprised the same night counts once.</div>
       <div id="chartBar"></div>
     </div>
     <div class="chart-card">
@@ -1094,7 +1117,7 @@ a{ color: var(--gold-bright); }
     </div>
     <div class="chart-card">
       <h3>Set 1, Set 2, or encore?</h3>
-      <div class="chart-card__caption">Every song performance in 1977, grouped by where in the show it fell.</div>
+      <div class="chart-card__caption">Every song performance in 1977 (same-night reprises included), grouped by where in the show it fell.</div>
       <div id="chartPieSlot"></div>
     </div>
     <div class="chart-card">
@@ -1295,53 +1318,70 @@ const SHOWS = [
 { id:"1977-05-05", dateDisplay:"May 5, 1977", venue:"Veterans' Memorial Coliseum", city:"New Haven", state:"CT",
   set1:["Promised Land","Sugaree","Mama Tried","El Paso","Tennessee Jed","Looks Like Rain","Deal",{t:"Lazy Lightning",seg:true},"Supplication","Peggy-O","The Music Never Stopped"],
   set2:["Bertha","Estimated Prophet","Scarlet Begonias","Fire on the Mountain","Good Lovin'","St. Stephen","Sugar Magnolia"],
-  encore:["Johnny B. Goode"] },
+  encore:["Johnny B. Goode"],
+  notes:"Officially released in the four-show box set May 1977: Get Shown the Light (May 5, 7, 8 and 9).",
+  officialRelease:"May 1977: Get Shown the Light" },
 
 { id:"1977-05-07", dateDisplay:"May 7, 1977", venue:"Boston Garden", city:"Boston", state:"MA",
   set1:["Bertha","Cassidy","Deal","Jack Straw","Peggy-O","New Minglewood Blues","Mississippi Half-Step Uptown Toodeloo","Big River","Tennessee Jed","The Music Never Stopped"],
   set2:["Terrapin Station","Samson and Delilah","Friend of the Devil","Estimated Prophet","Eyes of the World","Drums","The Wheel","Wharf Rat","Around and Around"],
   encore:["U.S. Blues"],
+  notes:"Officially released in the four-show box set May 1977: Get Shown the Light (May 5, 7, 8 and 9).",
+  officialRelease:"May 1977: Get Shown the Light",
   archiveId:"gd1977-05-07.148736.SBD.Betty.Anon.Noel.t-flac2448" },
 
 { id:"1977-05-08", dateDisplay:"May 8, 1977", venue:"Barton Hall, Cornell University", city:"Ithaca", state:"NY",
   set1:["New Minglewood Blues","Loser","El Paso","They Love Each Other","Jack Straw","Deal",{t:"Lazy Lightning",seg:true},"Supplication","Brown-Eyed Women","Mama Tried","Row Jimmy","Dancin' in the Streets"],
   set2:[{t:"Scarlet Begonias",seg:true},"Fire on the Mountain","Estimated Prophet",{t:"St. Stephen",seg:true},{t:"Not Fade Away",seg:true},{t:"St. Stephen",seg:true},"Morning Dew"],
   encore:["One More Saturday Night"],
-  notes:"Cornell '77 — probably the single most famous Grateful Dead recording in circulation. Added to the Library of Congress National Recording Registry in 2011; fans queued outside Barton Hall as sleet moved in that afternoon.",
+  notes:"Cornell '77 — probably the single most famous Grateful Dead recording in circulation. Added to the Library of Congress National Recording Registry in 2011; fans queued outside Barton Hall as sleet moved in that afternoon. Officially released in the four-show box set May 1977: Get Shown the Light (May 5, 7, 8 and 9).",
+  officialRelease:"May 1977: Get Shown the Light",
   archiveId:"gd1977-05-08.mtx.seamons.97274.sbeok.flac16" },
 
 { id:"1977-05-09", dateDisplay:"May 9, 1977", venue:"War Memorial Auditorium", city:"Buffalo", state:"NY",
   set1:["Help on the Way","Slipknot!","Franklin's Tower","Cassidy","Brown-Eyed Women","Mexicali Blues","Tennessee Jed","Big River","Peggy-O","Sunrise","The Music Never Stopped"],
   set2:["Bertha","Good Lovin'","Ship of Fools","Estimated Prophet","The Other One","Drums","Not Fade Away","Comes a Time","Sugar Magnolia"],
   encore:["Uncle John's Band"],
+  notes:"Officially released in the four-show box set May 1977: Get Shown the Light (May 5, 7, 8 and 9).",
+  officialRelease:"May 1977: Get Shown the Light",
   archiveId:"gd1977-05-09.135189.mtx.dusborne.flac16" },
 
 { id:"1977-05-11", dateDisplay:"May 11, 1977", venue:"St. Paul Civic Center", city:"St. Paul", state:"MN",
   set1:["Promised Land","They Love Each Other","Big River","Loser","Looks Like Rain","Ramble On Rose","Jack Straw","Peggy-O","El Paso","Deal",{t:"Lazy Lightning",seg:true},"Supplication","Sugaree"],
   set2:["Samson and Delilah","Brown-Eyed Women","Estimated Prophet","Scarlet Begonias","Fire on the Mountain","Good Lovin'","Uncle John's Band","Wharf Rat","Around and Around"],
   encore:["Brokedown Palace"],
+  notes:"Officially released in the five-show box set May 1977 (May 11, 12, 13, 15 and 17).",
+  officialRelease:"May 1977 (box set)",
   archiveId:"gd1977-05-11.sbd.miller.83196.flac16" },
 
 { id:"1977-05-12", dateDisplay:"May 12, 1977", venue:"Auditorium Theatre", city:"Chicago", state:"IL",
   set1:["Bertha","Me and My Uncle","Tennessee Jed","Cassidy","Peggy-O","Jack Straw","They Love Each Other","New Minglewood Blues","Mississippi Half-Step Uptown Toodeloo","Dancin' in the Streets"],
   set2:["Samson and Delilah","Brown-Eyed Women","Estimated Prophet","Sunrise","Terrapin Station","Playing in the Band","Drums","Not Fade Away","Comes a Time","Playing in the Band"],
-  encore:["Johnny B. Goode"] },
+  encore:["Johnny B. Goode"],
+  notes:"Officially released in the five-show box set May 1977 (May 11, 12, 13, 15 and 17).",
+  officialRelease:"May 1977 (box set)" },
 
 { id:"1977-05-13", dateDisplay:"May 13, 1977", venue:"Auditorium Theatre", city:"Chicago", state:"IL",
   set1:["The Music Never Stopped","Ramble On Rose","Cassidy","Brown-Eyed Women","New Minglewood Blues","Friend of the Devil","El Paso","Jack-a-Roe","Looks Like Rain",{t:"Scarlet Begonias",seg:true},"Fire on the Mountain"],
   set2:["Samson and Delilah","Bertha","Estimated Prophet","Drums","The Other One","Stella Blue","Goin' Down the Road Feelin' Bad","One More Saturday Night"],
-  encore:["U.S. Blues"] },
+  encore:["U.S. Blues"],
+  notes:"Officially released in the five-show box set May 1977 (May 11, 12, 13, 15 and 17).",
+  officialRelease:"May 1977 (box set)" },
 
 { id:"1977-05-15", dateDisplay:"May 15, 1977", venue:"St. Louis Arena", city:"St. Louis", state:"MO",
   set1:["Bertha","Good Lovin'","Row Jimmy","New Minglewood Blues","Tennessee Jed",{t:"Lazy Lightning",seg:true},"Supplication","Jack-a-Roe","Passenger","Funicul\u00ec Funicul\u00e0","Brown-Eyed Women","Dancin' in the Streets"],
   set2:["Estimated Prophet","Eyes of the World","Drums","Samson and Delilah","Ship of Fools","St. Stephen","Iko Iko","Not Fade Away","Sugar Magnolia"],
   encore:["Uncle John's Band"],
+  notes:"Officially released in the five-show box set May 1977 (May 11, 12, 13, 15 and 17).",
+  officialRelease:"May 1977 (box set)",
   archiveId:"gd1977-05-15.sbd.bertha.31605.sbeok.flac24" },
 
 { id:"1977-05-17", dateDisplay:"May 17, 1977", venue:"Memorial Coliseum, University of Alabama", city:"Tuscaloosa", state:"AL",
   set1:["New Minglewood Blues","Mississippi Half-Step Uptown Toodeloo","El Paso","They Love Each Other","Jack Straw","Jack-a-Roe","Looks Like Rain","Tennessee Jed","Passenger","High Time","Big River","Sunrise","Scarlet Begonias","Fire on the Mountain"],
   set2:["Samson and Delilah","Bertha","Good Lovin'","Brown-Eyed Women","Estimated Prophet","Terrapin Station","Playing in the Band","Drums","Wharf Rat","Playing in the Band"],
   encore:["Sugar Magnolia"],
+  notes:"Officially released in the five-show box set May 1977 (May 11, 12, 13, 15 and 17).",
+  officialRelease:"May 1977 (box set)",
   archiveId:"gd1977-05-17.sbd.leonard.1107.sbeok.shnf" },
 
 { id:"1977-05-18", dateDisplay:"May 18, 1977", venue:"Fox Theatre", city:"Atlanta", state:"GA",
@@ -1384,6 +1424,8 @@ const SHOWS = [
   set1:["The Music Never Stopped","Sugaree","Mama Tried","Sunrise","Deal","Passenger","Brown-Eyed Women","Looks Like Rain","Jack-a-Roe","New Minglewood Blues","Bertha"],
   set2:["Samson and Delilah","High Time","Big River","Terrapin Station","Estimated Prophet","Eyes of the World","Not Fade Away","Goin' Down the Road Feelin' Bad","Around and Around"],
   encore:["Uncle John's Band"],
+  notes:"Officially released as Dave's Picks Vol. 41.",
+  officialRelease:"Dave's Picks Vol. 41",
   archiveId:"gd1977-05-26.sbd.serafin.11614.sbefail.shnf" },
 
 { id:"1977-05-28", dateDisplay:"May 28, 1977", venue:"Hartford Civic Center", city:"Hartford", state:"CT",
@@ -1424,7 +1466,8 @@ const SHOWS = [
   set1:["Promised Land","They Love Each Other","Me and My Uncle","Mississippi Half-Step Uptown Toodeloo","Looks Like Rain","Peggy-O","New Minglewood Blues","Friend of the Devil","The Music Never Stopped"],
   set2:["Bertha","Good Lovin'","Loser","Estimated Prophet","Eyes of the World","Samson and Delilah","He's Gone","Not Fade Away","Truckin'"],
   encore:["Terrapin Station"],
-  notes:"Attendance of 107,019 — for decades the largest ticketed concert by a single act in U.S. history. New Riders of the Purple Sage and the Marshall Tucker Band opened." },
+  notes:"Attendance of 107,019 — for decades the largest ticketed concert by a single act in U.S. history. New Riders of the Purple Sage and the Marshall Tucker Band opened. Officially released as Dick's Picks Vol. 15.",
+  officialRelease:"Dick's Picks Vol. 15" },
 
 { id:"1977-09-28", dateDisplay:"Sep 28, 1977", venue:"Paramount Theatre", city:"Seattle", state:"WA",
   set1:["New Minglewood Blues","They Love Each Other","Cassidy","Loser","Jack Straw","Tennessee Jed","Passenger","Peggy-O","Me and My Uncle","Friend of the Devil","The Music Never Stopped"],
@@ -1441,6 +1484,8 @@ const SHOWS = [
   set1:["Promised Land","They Love Each Other","Mexicali Blues","Dire Wolf","Cassidy","Deal","Passenger","Tennessee Jed","New Minglewood Blues","Peggy-O","The Music Never Stopped"],
   set2:["Bertha","Good Lovin'","It Must Have Been the Roses","Estimated Prophet","Eyes of the World","Dancin' in the Streets","Drums","Not Fade Away","Black Peter","Around and Around"],
   encore:[],
+  notes:"Officially released, with Oct 2, as Dave's Picks Vol. 45.",
+  officialRelease:"Dave's Picks Vol. 45",
   archiveId:"gd77-10-01.sbd.unknown.277.sbeok.shnf" },
 
 { id:"1977-10-02", dateDisplay:"Oct 2, 1977", venue:"Paramount Theatre", city:"Portland", state:"OR",
@@ -1458,7 +1503,8 @@ const SHOWS = [
 { id:"1977-10-07", dateDisplay:"Oct 7, 1977", venue:"University Arena, University of New Mexico", city:"Albuquerque", state:"NM",
   set1:["Mississippi Half-Step Uptown Toodeloo","Jack Straw","Peggy-O","El Paso","They Love Each Other","Big River","Dupree's Diamond Blues","Let It Grow","Deal"],
   set2:["Samson and Delilah","Sunrise","Ramble On Rose","Passenger","Terrapin Station","Playing in the Band","Drums","Iko Iko","The Wheel","Wharf Rat","Sugar Magnolia"],
-  encore:["One More Saturday Night"] },
+  encore:["One More Saturday Night"],
+  notes:"Selections appear on Road Trips Vol. 1 No. 2, a compilation drawn from Oct 7, 11, 14 and 16." },
 
 { id:"1977-10-09", dateDisplay:"Oct 9, 1977", venue:"McNichols Sports Arena", city:"Denver", state:"CO",
   set1:["Promised Land","They Love Each Other","Cassidy","Dire Wolf","Looks Like Rain","Brown-Eyed Women","Lazy Lightning","Supplication","Sugaree","The Music Never Stopped"],
@@ -1469,8 +1515,7 @@ const SHOWS = [
   set1:["Help on the Way","Slipknot!","Franklin's Tower","Jack Straw","Peggy-O","El Paso","Sunrise","Deal","Let It Grow"],
   set2:["Dancin' in the Streets","Dire Wolf","Estimated Prophet","Eyes of the World","Not Fade Away","Wharf Rat","Around and Around"],
   encore:[],
-  notes:"Officially released as Road Trips Vol. 1 No. 2.",
-  officialRelease:"Road Trips Vol. 1 No. 2" },
+  notes:"Selections appear on Road Trips Vol. 1 No. 2, a compilation drawn from Oct 7, 11, 14 and 16." },
 
 { id:"1977-10-12", dateDisplay:"Oct 12, 1977", venue:"Manor Downs", city:"Austin", state:"TX",
   set1:["Promised Land","They Love Each Other","Me and My Uncle","Candyman","Passenger","Brown-Eyed Women","El Paso","Friend of the Devil","Lazy Lightning","Supplication","Deal"],
@@ -1481,7 +1526,8 @@ const SHOWS = [
 { id:"1977-10-14", dateDisplay:"Oct 14, 1977", venue:"Hofheinz Pavilion", city:"Houston", state:"TX",
   set1:["Jack Straw","Mississippi Half-Step Uptown Toodeloo","El Paso","Brown-Eyed Women","New Minglewood Blues","Loser","Passenger","Friend of the Devil","Me and My Uncle","Tennessee Jed","The Music Never Stopped"],
   set2:["Bertha","Good Lovin'","Candyman","Playing in the Band","Drums","The Wheel","Wharf Rat","Around and Around"],
-  encore:["Brokedown Palace","Playing in the Band"] },
+  encore:["Brokedown Palace","Playing in the Band"],
+  notes:"Selections appear on Road Trips Vol. 1 No. 2, a compilation drawn from Oct 7, 11, 14 and 16." },
 
 { id:"1977-10-15", dateDisplay:"Oct 15, 1977", venue:"Moody Coliseum, Southern Methodist University", city:"Dallas", state:"TX",
   set1:["Bertha","Good Lovin'","They Love Each Other","Mama Tried","Big River","Ramble On Rose","Looks Like Rain","Peggy-O","Let It Grow"],
@@ -1492,7 +1538,7 @@ const SHOWS = [
   set1:["Promised Land","Sugaree","Cassidy","Loser","New Minglewood Blues","Friend of the Devil","Sunrise","Dire Wolf","The Music Never Stopped"],
   set2:[{t:"Scarlet Begonias",seg:true},"Fire on the Mountain","Estimated Prophet","Drums","The Other One","Good Lovin'","Terrapin Station","Black Peter","Around and Around"],
   encore:["U.S. Blues"],
-  notes:"Bob Weir's 30th birthday, and the last of five straight Southern tour stops before a two-week break." },
+  notes:"Bob Weir's 30th birthday, and the last of five straight Southern tour stops before a two-week break. Selections appear on Road Trips Vol. 1 No. 2, a compilation drawn from Oct 7, 11, 14 and 16." },
 
 { id:"1977-10-28", dateDisplay:"Oct 28, 1977", venue:"Soldiers' and Sailors' Memorial Hall", city:"Kansas City", state:"KS",
   set1:["Promised Land","They Love Each Other","Cassidy","Tennessee Jed","Mexicali Blues","Big River","Brown-Eyed Women","Lazy Lightning","Supplication","Deal"],
@@ -1503,7 +1549,9 @@ const SHOWS = [
 { id:"1977-10-29", dateDisplay:"Oct 29, 1977", venue:"Chick Evans Field House, Northern Illinois University", city:"De Kalb", state:"IL",
   set1:["Might as Well","Jack Straw","Dire Wolf","Looks Like Rain","Loser","El Paso","Ramble On Rose","New Minglewood Blues","It Must Have Been the Roses","Let It Grow"],
   set2:["Bertha","Good Lovin'","Friend of the Devil","Estimated Prophet","Eyes of the World","St. Stephen","Not Fade Away","Black Peter","Sugar Magnolia","Drums","Sunshine Daydream"],
-  encore:["One More Saturday Night"] },
+  encore:["One More Saturday Night"],
+  notes:"Officially released as Dave's Picks Vol. 33.",
+  officialRelease:"Dave's Picks Vol. 33" },
 
 { id:"1977-10-30", dateDisplay:"Oct 30, 1977", venue:"Assembly Hall, Indiana University", city:"Bloomington", state:"IN",
   set1:["New Minglewood Blues","They Love Each Other","Mama Tried","Me and My Uncle","Tennessee Jed","Passenger","Candyman","Lazy Lightning","Supplication","Deal"],
@@ -1524,7 +1572,9 @@ const SHOWS = [
 { id:"1977-11-04", dateDisplay:"Nov 4, 1977", venue:"Cotterell Gym, Colgate University", city:"Hamilton", state:"NY",
   set1:[{t:"Bertha",seg:true},"Good Lovin'","Brown-Eyed Women","Cassidy","It Must Have Been the Roses","Sunrise","New Minglewood Blues","Dupree's Diamond Blues","Let It Grow"],
   set2:[{t:"Samson and Delilah",seg:true},"Cold Rain and Snow",{t:"Playing in the Band",seg:true},{t:"Eyes of the World",seg:true},{t:"Estimated Prophet",seg:true},{t:"The Other One",seg:true},{t:"Drums",seg:true},{t:"Iko Iko",seg:true},{t:"Stella Blue",seg:true},"Playing in the Band"],
-  encore:["Johnny B. Goode"] },
+  encore:["Johnny B. Goode"],
+  notes:"Officially released as Dave's Picks Vol. 12.",
+  officialRelease:"Dave's Picks Vol. 12" },
 
 { id:"1977-11-05", dateDisplay:"Nov 5, 1977", venue:"Community War Memorial", city:"Rochester", state:"NY",
   set1:["New Minglewood Blues","Mississippi Half-Step Uptown Toodeloo","Looks Like Rain","Dire Wolf",{t:"Mama Tried",seg:true},"Big River","Candyman","Jack Straw","Deal"],
@@ -1536,9 +1586,9 @@ const SHOWS = [
 { id:"1977-11-06", dateDisplay:"Nov 6, 1977", venue:"Broome County Veterans Memorial Arena", city:"Binghamton", state:"NY",
   set1:["Mississippi Half-Step Uptown Toodeloo","Jack Straw","Tennessee Jed","Mexicali Blues","Me and My Uncle","Friend of the Devil","New Minglewood Blues","Dupree's Diamond Blues","Passenger","Dire Wolf","The Music Never Stopped"],
   set2:["Samson and Delilah","Sunrise",{t:"Scarlet Begonias",seg:true},"Fire on the Mountain","Good Lovin'",{t:"St. Stephen",seg:true},{t:"Drums",seg:true},{t:"Not Fade Away",seg:true},{t:"Wharf Rat",seg:true},{t:"St. Stephen",seg:true},"Truckin'"],
-  encore:[],
+  encore:["Johnny B. Goode"],
   notes:"Officially released as Dave's Picks Vol. 25; often ranked among the best-played shows of the whole tour.",
-  flag:"No encore is documented in the sources used for this show — it may simply not have had one." },
+  officialRelease:"Dave's Picks Vol. 25" },
 
 { id:"1977-12-27", dateDisplay:"Dec 27, 1977", venue:"Winterland Arena", city:"San Francisco", state:"CA",
   set1:[{t:"Bertha",seg:true},"Good Lovin'","Brown-Eyed Women","Cassidy","Peggy-O","Looks Like Rain","Dire Wolf","Passenger","Candyman","El Paso","Friend of the Devil","The Music Never Stopped"],
@@ -1663,17 +1713,13 @@ function projectShow(show){
   return coords ? projectLngLat(coords) : null;
 }
 
-/* Hex twins of the CSS custom properties in [1] THEME BOOTSTRAP, kept in
-   sync by hand. Used by the SVG chart builders below, which write plain
-   attribute strings rather than CSS var() references — this sidesteps
-   any inconsistency in how var() resolves inside SVG presentation
-   attributes across older renderers. If you change a color in the CSS
-   :root block, mirror the change here too. */
+/* Colors for the SVG chart builders below. These are references to the CSS
+   custom properties in [1] THEME BOOTSTRAP, not fixed colors, so every
+   chart repaints by itself when the color scheme changes. The series
+   colors are --chart-1 to --chart-5; each scheme defines its own set. */
 const THEME = {
-  gold: "#E6AD44", goldBright: "#F5C563", rose: "#D35B4D",
-  teal: "#5AA69C", plum: "#9C7AB8", ink: "#211C30",
-  paper: "#F1E6C9", textMuted: "#BFB4D9", bgPanel: "#423868",
-  bgPanelHi: "#544A82"
+  series: ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"],
+  textMuted: "var(--text-muted)", bgPanel: "var(--bg-panel)", bgPanelHi: "var(--bg-panel-hi)"
 };
 
 /* =====================================================================
@@ -1701,12 +1747,34 @@ function allPerformances(shows){
   return out;
 }
 
+// How many SHOWS each song was played at. A song the band left and came
+// back to the same night (Playing in the Band > ... > Playing in the
+// Band) counts once — otherwise it would outrank songs played on far
+// more nights. For the raw total, see songPlayTotals().
 function songCounts(shows){
   const counts = new Map();
-  allPerformances(shows).forEach(p=>{
-    counts.set(p.song, (counts.get(p.song) || 0) + 1);
+  shows.forEach(show=>{
+    const songs = new Set([...show.set1, ...show.set2, ...show.encore].map(songText));
+    songs.forEach(song => counts.set(song, (counts.get(song) || 0) + 1));
   });
   return counts;
+}
+
+// How many times each song appears in the setlists, same-night reprises
+// included. Only shown alongside the show count, where the two differ.
+function songPlayTotals(shows){
+  const totals = new Map();
+  allPerformances(shows).forEach(p=>{
+    totals.set(p.song, (totals.get(p.song) || 0) + 1);
+  });
+  return totals;
+}
+const SONG_PLAY_TOTALS = songPlayTotals(SHOWS);
+
+// "32 times counting same-night reprises", or "" if there were none.
+function repriseNote(song, showCount){
+  const total = SONG_PLAY_TOTALS.get(song) || 0;
+  return total > showCount ? `${total} times counting same-night reprises` : "";
 }
 
 function totalSongsInShow(show){
@@ -1947,7 +2015,9 @@ function jumpToShow(id, opts){
 // anywhere on the page (quiz explanations, rarest-setlists rows) with
 // no extra click handlers needed.
 function handleHashRoute(){
-  const id = decodeURIComponent(location.hash.slice(1));
+  let id = "";
+  // A mangled link (e.g. "#%E0%A4") makes decodeURIComponent throw.
+  try{ id = decodeURIComponent(location.hash.slice(1)); }catch(e){ return; }
   if (!id) return;
   jumpToShow(id, { updateHash: false });
 }
@@ -2003,6 +2073,7 @@ function setSearchMode(mode){
   document.getElementById("modeVenueBtn").setAttribute("aria-pressed", String(mode === "venue"));
   document.getElementById("modeSongBtn").setAttribute("aria-pressed", String(mode === "song"));
   const input = document.getElementById("searchInput");
+  input.setAttribute("aria-label", mode === "venue" ? "Search venues, cities or states" : "Search songs");
   input.placeholder = mode === "venue" ? "Search venues or cities\u2026" : "Search for a song\u2026";
   document.getElementById("searchHint").textContent = mode === "venue"
     ? "Try \u201cWinterland\u201d, \u201cChicago\u201d, or a state like \u201cNY\u201d."
@@ -2042,7 +2113,7 @@ function renderSearchTab(){
    ===================================================================== */
 let statsSortMode = "count"; // "count" | "alpha"
 let statsFilterQuery = "";
-let statsByCount = []; // cached [song, count] entries, most-played first — populated once below
+let statsByCount = []; // cached [song, number of shows] entries, most-played first — populated once below
 
 function renderStatsTab(){
   const counts = songCounts(SHOWS);
@@ -2059,9 +2130,9 @@ function renderStatsTab(){
 
   const tiles = [
     { value: SHOWS.length,   label: "Shows in 1977",        sub: "Feb 26 &ndash; Dec 31" },
-    { value: mostPlayed[1],  label: "Most-played song",     sub: escapeHtml(mostPlayed[0]) },
+    { value: mostPlayed[1],  label: "Most-played song",     sub: `${escapeHtml(mostPlayed[0])} &middot; number of shows` },
     { value: totalUnique,    label: "Unique songs played",  sub: "across the whole tour" },
-    { value: avgLen,         label: "Avg. songs / show",    sub: "set 1 + set 2 + encore" },
+    { value: avgLen,         label: "Avg. songs / show",    sub: "set 1 + set 2 + encore, reprises included" },
     { value: longest.total,  label: "Longest setlist",      sub: `${longest.show.dateDisplay} &middot; ${escapeHtml(longest.show.city)}` },
     { value: shortest.total, label: "Shortest setlist",     sub: `${shortest.show.dateDisplay} &middot; ${escapeHtml(shortest.show.city)}` },
     { value: `${confirmedRecordings}/${SHOWS.length}`, label: "Confirmed recordings", sub: "shows with a direct archive.org link, not just a date search" }
@@ -2077,7 +2148,7 @@ function renderStatsTab(){
   renderRarestSetlists();
 }
 
-// A song played this many times or fewer, across all of 1977, counts
+// A song played at this many shows or fewer, across all of 1977, counts
 // as "rare" for the ranking below.
 const RARE_THRESHOLD = 3;
 
@@ -2135,7 +2206,7 @@ function renderStatsTable(){
     ? rows.map(([song, count], i)=> `
       <tr>
         <td>${i + 1}</td>
-        <td>${highlightSong(song, statsFilterQuery)}<div class="stats-table__bar" style="width:${Math.max(4, count / maxCount * 100)}%"></div></td>
+        <td>${highlightSong(song, statsFilterQuery)}${repriseNote(song, count) ? `<div class="stats-table__reprise">${repriseNote(song, count)}</div>` : ""}<div class="stats-table__bar" style="width:${Math.max(4, count / maxCount * 100)}%"></div></td>
         <td>${count}</td>
       </tr>`).join("")
     : `<tr><td colspan="3" class="stats-empty">No songs match &ldquo;${escapeHtml(statsFilterQuery)}&rdquo;.</td></tr>`;
@@ -2179,12 +2250,11 @@ function buildTourMapPopup(index, [x, y], venue, place){
 // "The 1977 tour route" — the US outline from the geographic data block
 // above, a dot per unique city, and a line between each consecutive
 // pair of shows (in chronological SHOWS order) colored by whichever
-// tour leg the earlier show of the pair belongs to. A dedicated 5-hue
-// palette rather than renderStatePie()'s (which repeats the gold hue
-// for its 5th slot) — on a route map, crossing lines need to read as
-// different colors at a glance, not just different pie wedges.
+// tour leg the earlier show of the pair belongs to. Crossing
+// lines need to read as different colors at a glance, which is what the
+// --chart-1..5 set is tuned for.
 function renderTourMapChart(){
-  const legColors = [THEME.gold, THEME.rose, THEME.teal, THEME.plum, "#5B9BD5"];
+  const legColors = THEME.series;
 
   let segments = "";
   for (let i = 0; i < SHOWS.length - 1; i++){
@@ -2227,10 +2297,10 @@ function renderTourMapChart(){
   const first = SHOWS[0], last = SHOWS[SHOWS.length - 1];
   const firstP = projectShow(first), lastP = projectShow(last);
   if (firstP){
-    markers += `<circle cx="${firstP[0].toFixed(1)}" cy="${firstP[1].toFixed(1)}" r="4.5" fill="none" stroke="${THEME.goldBright}" stroke-width="1.6"><title>Tour opener: ${escapeHtml(first.dateDisplay)} — ${escapeHtml(first.venue)}</title></circle>`;
+    markers += `<circle cx="${firstP[0].toFixed(1)}" cy="${firstP[1].toFixed(1)}" r="4.5" fill="none" stroke="${THEME.series[0]}" stroke-width="1.6"><title>Tour opener: ${escapeHtml(first.dateDisplay)} — ${escapeHtml(first.venue)}</title></circle>`;
   }
   if (lastP){
-    markers += `<circle cx="${lastP[0].toFixed(1)}" cy="${lastP[1].toFixed(1)}" r="4.5" fill="none" stroke="${THEME.rose}" stroke-width="1.6"><title>Tour closer: ${escapeHtml(last.dateDisplay)} — ${escapeHtml(last.venue)}</title></circle>`;
+    markers += `<circle cx="${lastP[0].toFixed(1)}" cy="${lastP[1].toFixed(1)}" r="4.5" fill="none" stroke="${THEME.series[1]}" stroke-width="1.6"><title>Tour closer: ${escapeHtml(last.dateDisplay)} — ${escapeHtml(last.venue)}</title></circle>`;
   }
 
   const outlinePoints = US_OUTLINE.map(projectLngLat)
@@ -2293,10 +2363,10 @@ function renderBarChart(){
     const labelY = yTop + rowH / 2 + 3.5;
     bars += `
       <text x="${leftPad - 8}" y="${labelY}" text-anchor="end" font-size="8.5">${escapeHtml(truncate(song, 20))}</text>
-      <rect x="${leftPad}" y="${barY}" width="${barW.toFixed(1)}" height="${barH}" rx="2.5" fill="${THEME.gold}">
-        <title>${escapeHtml(song)}: ${count} performances</title>
+      <rect x="${leftPad}" y="${barY}" width="${barW.toFixed(1)}" height="${barH}" rx="2.5" fill="${THEME.series[0]}">
+        <title>${escapeHtml(song)}: ${count} shows${repriseNote(song, count) ? ` (${repriseNote(song, count)})` : ""}</title>
       </rect>
-      <text x="${(leftPad + barW + 6).toFixed(1)}" y="${labelY}" font-size="9" fill="${THEME.goldBright}" font-weight="600">${count}</text>`;
+      <text x="${(leftPad + barW + 6).toFixed(1)}" y="${labelY}" font-size="9" font-weight="600">${count}</text>`;
   });
 
   document.getElementById("chartBar").innerHTML =
@@ -2320,10 +2390,10 @@ function renderStateBarChart(){
     const labelY = yTop + rowH / 2 + 3.2;
     bars += `
       <text x="${leftPad - 8}" y="${labelY}" text-anchor="end" font-size="8.5">${escapeHtml(state)}</text>
-      <rect x="${leftPad}" y="${barY}" width="${barW.toFixed(1)}" height="${barH}" rx="2.5" fill="${THEME.rose}">
+      <rect x="${leftPad}" y="${barY}" width="${barW.toFixed(1)}" height="${barH}" rx="2.5" fill="${THEME.series[1]}">
         <title>${escapeHtml(state)}: ${count} show${count === 1 ? "" : "s"}</title>
       </rect>
-      <text x="${(leftPad + barW + 6).toFixed(1)}" y="${labelY}" font-size="8.5" fill="${THEME.gold}" font-weight="600">${count}</text>`;
+      <text x="${(leftPad + barW + 6).toFixed(1)}" y="${labelY}" font-size="8.5" font-weight="600">${count}</text>`;
   });
 
   document.getElementById("chartBarState").innerHTML =
@@ -2337,7 +2407,7 @@ function renderStatePie(){
   const rest = byState.slice(topN);
   const restTotal = rest.reduce((sum, [, count]) => sum + count, 0);
 
-  const colors = [THEME.gold, THEME.rose, THEME.teal, THEME.plum, THEME.goldBright];
+  const colors = THEME.series;
   const data = top.map(([state, count], i) => ({ label: state, value: count, color: colors[i] }));
   if (restTotal > 0){
     data.push({ label: `Other (${rest.length} states)`, value: restTotal, color: THEME.textMuted });
@@ -2382,9 +2452,9 @@ function renderSlotPie(){
   const set2 = perfs.filter(p => p.setName === "set2").length;
   const enc  = perfs.filter(p => p.setName === "encore").length;
   renderPieChart("chartPieSlot", [
-    { label: "Set One", value: set1, color: THEME.gold },
-    { label: "Set Two",  value: set2, color: THEME.rose },
-    { label: "Encore",   value: enc,  color: THEME.teal }
+    { label: "Set One", value: set1, color: THEME.series[0] },
+    { label: "Set Two",  value: set2, color: THEME.series[1] },
+    { label: "Encore",   value: enc,  color: THEME.series[2] }
   ], "Pie chart of song performances by set");
 }
 
@@ -2395,14 +2465,18 @@ function renderRegionPie(){
     counts[region] = (counts[region] || 0) + 1;
   });
   const colors = {
-    Northeast: THEME.gold, West: THEME.rose, South: THEME.teal,
-    Midwest: THEME.plum, Canada: THEME.goldBright, Other: THEME.textMuted
+    Northeast: THEME.series[0], West: THEME.series[1], South: THEME.series[2],
+    Midwest: THEME.series[3], Canada: THEME.series[4], Other: THEME.textMuted
   };
   const data = Object.entries(counts)
     .sort((a,b)=> b[1] - a[1])
     .map(([label, value]) => ({ label, value, color: colors[label] || THEME.textMuted }));
   renderPieChart("chartPieRegion", data, "Pie chart of shows by touring region");
 }
+
+// Minimum spacing between month labels on the scatter charts, in SVG
+// units. A 3-letter label is ~15 wide; go lower and neighbors overlap.
+const MONTH_LABEL_MIN_GAP = 19;
 
 // Shared renderer for a per-show scatter chart: one dot per show along a
 // chronological x-axis (Feb-Dec, one label per month), y-value driven by
@@ -2430,14 +2504,20 @@ function renderShowScatterChart(containerId, valueFn, color, ariaLabel, tooltipS
   }
 
   // One label per calendar month, placed at that month's first show.
+  // Months with only a few shows sit too close to the next label, so a
+  // label that would collide drops to a second row.
   const monthFirstIndex = {};
   SHOWS.forEach((s, i)=>{
     const month = s.dateDisplay.split(" ")[0];
     if (!(month in monthFirstIndex)) monthFirstIndex[month] = i;
   });
   let xLabels = "";
+  let lastTopRowX = -Infinity;
   Object.entries(monthFirstIndex).forEach(([month, i])=>{
-    xLabels += `<text x="${xFor(i).toFixed(1)}" y="${height - 8}" text-anchor="middle" font-size="8.5">${month}</text>`;
+    const x = xFor(i);
+    const collides = x - lastTopRowX < MONTH_LABEL_MIN_GAP;
+    if (!collides) lastTopRowX = x;
+    xLabels += `<text x="${x.toFixed(1)}" y="${collides ? height - 3 : height - 13}" text-anchor="middle" font-size="8.5">${month}</text>`;
   });
 
   let dots = "";
@@ -2457,7 +2537,7 @@ function renderShowScatterChart(containerId, valueFn, color, ariaLabel, tooltipS
 }
 
 function renderScatterChart(){
-  renderShowScatterChart("chartScatter", totalSongsInShow, THEME.gold,
+  renderShowScatterChart("chartScatter", totalSongsInShow, THEME.series[0],
     "Scatter plot of songs performed per show across 1977", "songs");
 }
 
@@ -2466,9 +2546,9 @@ function renderScatterChart(){
 // #setBreakdownToggle. setBreakdownMode is the single source of truth
 // for which one is currently showing.
 const SET_BREAKDOWN_MODES = {
-  set1:   { label: "Set One", color: THEME.gold },
-  set2:   { label: "Set Two", color: THEME.rose },
-  encore: { label: "Encore",  color: THEME.teal }
+  set1:   { label: "Set One", color: THEME.series[0] },
+  set2:   { label: "Set Two", color: THEME.series[1] },
+  encore: { label: "Encore",  color: THEME.series[2] }
 };
 let setBreakdownMode = "set1";
 
@@ -2515,7 +2595,7 @@ function renderGraphicsTab(){
    ===================================================================== */
 const QUIZ_TRAP_SONGS = [
   { title: "Althea", note: "Althea wasn't played until 1979 — it hadn't been written yet in 1977." },
-  { title: "Alabama Getaway", note: "Alabama Getaway is a Go To Heaven-era song, first played in 1980." },
+  { title: "Alabama Getaway", note: "Alabama Getaway is a Go To Heaven-era song, first played in November 1979." },
   { title: "Feel Like a Stranger", note: "Feel Like a Stranger is a Go To Heaven-era song, first played in 1980." },
   { title: "Far From Me", note: "Far From Me is a Brent Mydland original — Brent hadn't even joined the band yet in 1977." },
   { title: "Touch of Grey", note: "Touch of Grey wasn't debuted live until the early 1980s, years before its famous 1987 studio release." },
@@ -2523,7 +2603,7 @@ const QUIZ_TRAP_SONGS = [
   { title: "West L.A. Fadeaway", note: "West L.A. Fadeaway is an early-1980s addition to the repertoire." },
   { title: "My Brother Esau", note: "My Brother Esau is a mid-1980s addition to the repertoire." },
   { title: "Foolish Heart", note: "Foolish Heart is a Built to Last-era song, first played in the late 1980s." },
-  { title: "Victim or the Crime", note: "Victim or the Crime is a mid-1980s addition to the repertoire." }
+  { title: "Victim or the Crime", note: "Victim or the Crime wasn't played by the Dead until 1988." }
 ];
 
 // Same trick as QUIZ_TRAP_SONGS above, but for venues: places the band
@@ -2653,16 +2733,15 @@ function generateCountQuestion(){
   } else {
     [song, correct] = entries[Math.floor(Math.random() * entries.length)];
     const first = firstPerformanceOf(song);
-    explanation = first
-      ? `${escapeHtml(song)} was played ${correct} time${correct === 1 ? "" : "s"} in 1977, first at <a href="#${first.id}">${first.dateDisplay}</a> (${escapeHtml(first.venue)}).`
-      : `${escapeHtml(song)} was played ${correct} time${correct === 1 ? "" : "s"} in 1977.`;
+    const reprise = repriseNote(song, correct);
+    explanation = `${escapeHtml(song)} was played at ${correct} show${correct === 1 ? "" : "s"} in 1977${reprise ? ` (${reprise})` : ""}, first on <a href="#${first.id}">${first.dateDisplay}</a> (${escapeHtml(first.venue)}).`;
   }
 
   const options = shuffle([correct, ...distractorCountsFor(correct, allCounts)]);
   return {
     type: "count",
-    typeLabel: "Song count",
-    prompt: `How many times was &ldquo;${escapeHtml(song)}&rdquo; played in 1977?`,
+    typeLabel: "Show count",
+    prompt: `At how many 1977 shows was &ldquo;${escapeHtml(song)}&rdquo; played?`,
     options: options.map(String),
     correctIndex: options.indexOf(correct),
     explanation
@@ -2683,10 +2762,10 @@ function generateCompareQuestion(){
   return {
     type: "compare",
     typeLabel: "Head to head",
-    prompt: "Which song was played more in 1977?",
+    prompt: "Which song was played at more shows in 1977?",
     options: options.map(([song]) => song),
     correctIndex: options.findIndex(([song]) => song === winner[0]),
-    explanation: `${escapeHtml(a[0])} (${a[1]}) vs. ${escapeHtml(b[0])} (${b[1]}).`
+    explanation: `${escapeHtml(a[0])} (${a[1]} show${a[1] === 1 ? "" : "s"}) vs. ${escapeHtml(b[0])} (${b[1]} show${b[1] === 1 ? "" : "s"}).`
   };
 }
 
@@ -2789,7 +2868,7 @@ function renderQuizQuestion(){
           <span>${escapeHtml(opt)}</span>
         </button>`).join("")}
     </div>
-    <div class="quiz-explanation" id="quizExplanation" hidden></div>`;
+    <div class="quiz-explanation" id="quizExplanation" role="status" hidden></div>`;
 }
 
 function handleQuizAnswer(selectedIndex){
@@ -2803,14 +2882,18 @@ function handleQuizAnswer(selectedIndex){
   document.querySelectorAll("#quizCard .quiz-option").forEach(btn=>{
     const i = Number(btn.dataset.index);
     btn.disabled = true;
-    if (i === q.correctIndex) btn.classList.add("is-correct");
-    else if (i === selectedIndex) btn.classList.add("is-incorrect");
+    // Swap the letter for a mark, so right/wrong never relies on color.
+    const mark = btn.querySelector(".quiz-option__letter");
+    if (i === q.correctIndex){ btn.classList.add("is-correct"); mark.textContent = "\u2713"; }
+    else if (i === selectedIndex){ btn.classList.add("is-incorrect"); mark.textContent = "\u2717"; }
     else btn.classList.add("is-muted");
   });
 
   const explanationEl = document.getElementById("quizExplanation");
   explanationEl.hidden = false;
-  explanationEl.innerHTML = q.explanation;
+  explanationEl.innerHTML = selectedIndex === q.correctIndex
+    ? `<b>Correct.</b> ${q.explanation}`
+    : `<b>Not quite \u2014 it\u2019s ${escapeHtml(q.options[q.correctIndex])}.</b> ${q.explanation}`;
 }
 
 let quizRendered = false;
@@ -2871,7 +2954,9 @@ let statsRendered = false;
 
 function switchTab(tabName){
   document.querySelectorAll(".tab-btn").forEach(btn=>{
-    btn.setAttribute("aria-selected", String(btn.dataset.tab === tabName));
+    const isActive = btn.dataset.tab === tabName;
+    btn.setAttribute("aria-selected", String(isActive));
+    btn.tabIndex = isActive ? 0 : -1; // Tab key enters the row once; arrows move within it
   });
   document.querySelectorAll(".tab-panel").forEach(panel=>{
     panel.classList.toggle("is-active", panel.id === "tab-" + tabName);
@@ -2879,6 +2964,24 @@ function switchTab(tabName){
   if (tabName === "stats" && !statsRendered){ renderStatsTab(); statsRendered = true; }
   if (tabName === "graphics") renderGraphicsTab();
   if (tabName === "quiz") renderQuizTab();
+}
+
+// Standard keyboard behavior for a row of tabs: Left/Right move between
+// them (wrapping at the ends), Home/End jump to the first/last.
+function handleTabKeydown(e){
+  const tabs = [...document.querySelectorAll(".tab-btn")];
+  const current = tabs.indexOf(e.target.closest(".tab-btn"));
+  if (current === -1 || e.altKey || e.ctrlKey || e.metaKey) return;
+  const next = {
+    ArrowRight: (current + 1) % tabs.length,
+    ArrowLeft: (current - 1 + tabs.length) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1
+  }[e.key];
+  if (next === undefined) return;
+  e.preventDefault();
+  switchTab(tabs[next].dataset.tab);
+  tabs[next].focus();
 }
 
 /* =====================================================================
@@ -2897,12 +3000,13 @@ function init(){
   document.querySelectorAll(".tab-btn").forEach(btn=>{
     btn.addEventListener("click", ()=> switchTab(btn.dataset.tab));
   });
+  document.querySelector(".tab-nav").addEventListener("keydown", handleTabKeydown);
   document.getElementById("modeVenueBtn").addEventListener("click", ()=> setSearchMode("venue"));
   document.getElementById("modeSongBtn").addEventListener("click", ()=> setSearchMode("song"));
   document.getElementById("searchInput").addEventListener("input", renderSearchTab);
   document.getElementById("statsSortBtn").addEventListener("click", ()=>{
     statsSortMode = statsSortMode === "count" ? "alpha" : "count";
-    document.getElementById("statsSortBtn").textContent = statsSortMode === "count" ? "A\u2013Z" : "Most played";
+    document.getElementById("statsSortBtn").textContent = statsSortMode === "count" ? "A\u2013Z" : "Most shows";
     renderStatsTable();
   });
   document.getElementById("statsSearchInput").addEventListener("input", (e)=>{
@@ -2936,6 +3040,13 @@ function init(){
   // explanations and the rarest-setlists table need no click handler
   // of their own, they just work via this one listener.
   window.addEventListener("hashchange", handleHashRoute);
+  // Clicking a link to the show already named in the URL fires no
+  // "hashchange", so without this the link does nothing the second time
+  // (open a show from Stats, go back to Stats, click it again).
+  document.addEventListener("click", (e)=>{
+    const link = e.target.closest('a[href^="#"]');
+    if (link && link.getAttribute("href") === location.hash) handleHashRoute();
+  });
   handleHashRoute();
 }
 

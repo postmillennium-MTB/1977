@@ -104,3 +104,9 @@ Since this is Grateful Dead content rather than mountain biking, it uses its own
 The header is a hero band using the PMR desert pattern (`moose-bolt-tile.webp` — a 640px, ~65KB derivative of the full-res `moose-bolt.png` asset, tiled as a CSS background with a dark scrim gradient fading into the page below it for text legibility).
 
 Five color schemes are available from the buttons at the top, named after the band's keyboardists: **Godchaux** (the default — Keith Godchaux was actually on keys for this '77 tour, in the same deep-indigo/marigold palette as the rest of the site), **Mydland** (1979–1990, styled as a 70s/80s wood-paneled-den palette — espresso browns, harvest gold, rust, avocado green), **Welnick** (1990–1995, styled as early-90s neon — near-black background with hot-pink and electric-violet accents), **Pigpen** (the original frontman — smoky teal-charcoal with whiskey-amber and neon-sign red), and **Hornsby** (early-90s touring keyboardist — burgundy-plum with brass-gold and dusty rose). The charts follow the selected scheme, using a set of five series colors per scheme that were checked to stay distinguishable from each other, including for red-green colorblind readers.
+
+## License
+
+© 2026 Post Millennium Renaissance. All rights reserved. Patent documents and third-party images are not covered.
+
+Code, data, studies and images by others stay with their owners, under their own licenses. See [LICENSE](LICENSE).
